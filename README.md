@@ -22,6 +22,35 @@ a chip has no decoupling capacitor. A P&ID tool will draw a pump with no check
 valve without complaint. Both are graph questions: what is connected to this
 node, within a few hops, without passing through another unit?
 
+## See it run
+
+![Terminal: graph-lint flags swapped SPI and UART pins and missing parts on the example KiCad netlist](docs/images/netlist.png)
+
+1. **Pin role mismatch:** the net named SPI_MISO lands on a pin whose only SPI function is MOSI.
+2. **TX to TX:** both UART transmit pins share one net, so nothing receives.
+3. **Suggested fix:** every finding prints a fix under it.
+4. **Missing decoupling:** U3's supply pin has no capacitor to ground.
+5. **Exit code:** errors make the command exit with 1, so CI fails.
+
+![Terminal: a house rule written as JSON, then the P&ID check that uses it](docs/images/pid.png)
+
+1. **Select:** the rule applies to every vessel.
+2. **Require:** each one needs a pressure instrument within one signal hop.
+3. **Built-in rule:** pump P-101 in train A has no check valve on its discharge.
+4. **House rule:** V-202 has a level transmitter but no pressure transmitter.
+
+![Diagram: the P&ID graph that graph-lint builds from pump_skid.xml, with the flagged nodes outlined](docs/images/diagram.png)
+
+This one is a diagram drawn from graph-lint's own parsed graph and findings by `docs/make_diagram.py`.
+
+1. **Pump with an error:** P-101 has no check valve and no strainer.
+2. **Vessel warnings:** V-102 has a pressure transmitter but no level instrument or relief valve.
+3. **Dangling line:** PL-104 leads nowhere.
+4. **Train B passes the pump rules:** its strainer and check valve are in place, so P-201 is not flagged.
+5. **House rule hit:** V-202 only has a level transmitter, so the JSON rule flags it.
+
+Reproduce with `graph-lint check examples/sensor_board.net` and `graph-lint check examples/pump_skid.xml --rules examples/house_rules.json`; the diagram with `python docs/make_diagram.py examples/pump_skid.xml examples/house_rules.json diagram.html`.
+
 ## Try it
 
 ```
