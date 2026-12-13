@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PlantModel>
+  <Equipment ID="TK-101" ComponentClass="Tank"><GenericAttributes><GenericAttribute Name="TagNameAssignmentClass" Value="TK-101"/></GenericAttributes><Nozzle ID="TK-101-N1"/><Nozzle ID="TK-101-N2"/></Equipment>
+  <Equipment ID="P-101" ComponentClass="CentrifugalPump"><GenericAttributes><GenericAttribute Name="TagNameAssignmentClass" Value="P-101"/></GenericAttributes><Nozzle ID="P-101-N1"/><Nozzle ID="P-101-N2"/></Equipment>
+  <Equipment ID="V-102" ComponentClass="Vessel"><GenericAttributes><GenericAttribute Name="TagNameAssignmentClass" Value="V-102"/></GenericAttributes><Nozzle ID="V-102-N1"/><Nozzle ID="V-102-N2"/><Nozzle ID="V-102-N3"/></Equipment>
+  <Equipment ID="P-201" ComponentClass="CentrifugalPump"><GenericAttributes><GenericAttribute Name="TagNameAssignmentClass" Value="P-201"/></GenericAttributes><Nozzle ID="P-201-N1"/><Nozzle ID="P-201-N2"/></Equipment>
+  <Equipment ID="V-202" ComponentClass="Vessel"><GenericAttributes><GenericAttribute Name="TagNameAssignmentClass" Value="V-202"/></GenericAttributes><Nozzle ID="V-202-N1"/><Nozzle ID="V-202-N2"/><Nozzle ID="V-202-N3"/></Equipment>
+  <PipingNetworkSystem>
+    <PipingComponent ID="XV-101" ComponentClass="GateValve"><GenericAttributes><GenericAttribute Name="TagNameAssignmentClass" Value="XV-101"/></GenericAttributes></PipingComponent>
+    <PipingComponent ID="XV-102" ComponentClass="GateValve"><GenericAttributes><GenericAttribute Name="TagNameAssignmentClass" Value="XV-102"/></GenericAttributes></PipingComponent>
+    <PipingComponent ID="PL-103" ComponentClass="PipingNetworkSegment"><GenericAttributes><GenericAttribute Name="TagNameAssignmentClass" Value="PL-103"/></GenericAttributes></PipingComponent>
+    <PipingComponent ID="PL-104" ComponentClass="PipingNetworkSegment"><GenericAttributes><GenericAttribute Name="TagNameAssignmentClass" Value="PL-104"/></GenericAttributes></PipingComponent>
+    <PipingComponent ID="XV-201" ComponentClass="GateValve"><GenericAttributes><GenericAttribute Name="TagNameAssignmentClass" Value="XV-201"/></GenericAttributes></PipingComponent>
+    <PipingComponent ID="FS-201" ComponentClass="YStrainer"><GenericAttributes><GenericAttribute Name="TagNameAssignmentClass" Value="FS-201"/></GenericAttributes></PipingComponent>
+    <PipingComponent ID="CV-202" ComponentClass="SwingCheckValve"><GenericAttributes><GenericAttribute Name="TagNameAssignmentClass" Value="CV-202"/></GenericAttributes></PipingComponent>
+    <PipingComponent ID="XV-202" ComponentClass="GateValve"><GenericAttributes><GenericAttribute Name="TagNameAssignmentClass" Value="XV-202"/></GenericAttributes></PipingComponent>
+    <PipingComponent ID="PSV-202" ComponentClass="SpringLoadedSafetyValve"><GenericAttributes><GenericAttribute Name="TagNameAssignmentClass" Value="PSV-202"/></GenericAttributes></PipingComponent>
+    <Connection FromID="TK-101-N2" ToID="XV-101"/>
+    <Connection FromID="XV-101" ToID="P-101-N1"/>
+    <Connection FromID="P-101-N2" ToID="XV-102"/>
+    <Connection FromID="XV-102" ToID="PL-103"/>
+    <Connection FromID="PL-103" ToID="V-102-N1"/>
+    <Connection FromID="V-102-N2" ToID="PL-104"/>
+    <Connection FromID="TK-101-N1" ToID="XV-201"/>
+    <Connection FromID="XV-201" ToID="FS-201"/>
+    <Connection FromID="FS-201" ToID="P-201-N1"/>
+    <Connection FromID="P-201-N2" ToID="CV-202"/>
+    <Connection FromID="CV-202" ToID="XV-202"/>
+    <Connection FromID="XV-202" ToID="V-202-N1"/>
+    <Connection FromID="V-202-N3" ToID="PSV-202"/>
+  </PipingNetworkSystem>
+  <ProcessInstrumentationFunction ID="LT-101" ComponentClass="ProcessInstrumentationFunction"><GenericAttributes><GenericAttribute Name="TagNameAssignmentClass" Value="LT-101"/><GenericAttribute Name="ProcessInstrumentationFunctionCategoryAssignmentClass" Value="L"/></GenericAttributes><Association Type="is located in" ItemID="TK-101"/></ProcessInstrumentationFunction>
+  <ProcessInstrumentationFunction ID="LT-202" ComponentClass="ProcessInstrumentationFunction"><GenericAttributes><GenericAttribute Name="TagNameAssignmentClass" Value="LT-202"/><GenericAttribute Name="ProcessInstrumentationFunctionCategoryAssignmentClass" Value="L"/></GenericAttributes><Association Type="is located in" ItemID="V-202"/></ProcessInstrumentationFunction>
+  <ProcessInstrumentationFunction ID="PT-102" ComponentClass="ProcessInstrumentationFunction"><GenericAttributes><GenericAttribute Name="TagNameAssignmentClass" Value="PT-102"/><GenericAttribute Name="ProcessInstrumentationFunctionCategoryAssignmentClass" Value="P"/></GenericAttributes><Association Type="is located in" ItemID="V-102"/></ProcessInstrumentationFunction>
+</PlantModel>

@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "graph-lint"
+version = "0.1.0"
+description = "Lint circuit netlists and P&IDs as graphs: design mistakes that ERC and drawing tools miss"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Ryan Shankar"}]
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+graph-lint = "graphlint.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["graphlint*"]

@@ -1,0 +1,11 @@
+[
+  {
+    "id": "vessel-pressure-transmitter",
+    "severity": "warning",
+    "message": "{name} has no pressure transmitter",
+    "fix": "Add a PT on {name} so the control system can see its pressure",
+    "select": {"kind": "equipment", "type": ".*Vessel.*"},
+    "require": [{"direction": "any", "within": 1, "edges": ["signal"],
+                 "find": {"kind": "instrument", "attrs": {"category": "^P"}}}]
+  }
+]
